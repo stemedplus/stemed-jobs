@@ -15,9 +15,18 @@
   header .wrap { padding-top: 26px; padding-bottom: 20px; }
   h1 { font-size: 1.7rem; margin: 0 0 6px; letter-spacing: -0.01em; }
   header p { margin: 0; color: var(--muted); max-width: 72ch; }
-  .links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .btn { display: inline-block; padding: 8px 14px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
-  .btn.secondary { background: var(--card); color: var(--accent); border: 1px solid var(--accent); }
+  .roles { margin-top: 16px; }
+  .roles .lbl { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .roles .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .role { font: inherit; font-weight: 600; font-size: .9rem; padding: 6px 14px; min-height: 40px; border-radius: 999px; border: 1px solid var(--accent); background: var(--card); color: var(--accent); cursor: pointer; }
+  .role[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .role:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .links .act { display: inline-flex; align-items: center; min-height: 36px; padding: 5px 12px; border-radius: 6px; background: #fff; border: 1.5px solid var(--sp-rust, #993319); color: var(--sp-rust, #993319); font-size: .88rem; font-weight: 600; text-decoration: none; }
+  .links .act:hover { background: #f8ece8; text-decoration: none; }
+  .links .act.solid { background: var(--sp-rust, #993319); color: #fff; }
+  .links .act.solid:hover { background: var(--sp-rust, #993319); filter: brightness(1.12); }
+  .links .act:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   a { color: var(--accent); }
   .soon { background: var(--soft); border-bottom: 1px solid var(--softline); }
   .soon .wrap { padding-top: 18px; padding-bottom: 18px; }
@@ -77,10 +86,21 @@
   <div class="wrap">
     <div class="sp-board-title" style="display:flex;align-items:center;gap:16px"><img class="sp-board-icon" src="https://stemedplus.github.io/stemed-start-here/home/jobs.png" alt="" width="56" height="56" style="width:56px;height:56px;flex:none;border-radius:12px"><h1>STEMEd+ Jobs</h1></div>
     <p>Jobs in STEM+ education research and teaching: graduate positions, postdocs, faculty, professional staff, and teaching-focused roles. Gathered every day from university and society job boards, plus positions posted directly to STEMEd+.</p>
+    <div class="roles" role="group" aria-labelledby="roles-l">
+      <span class="lbl" id="roles-l">Show jobs for</span>
+      <div class="row">
+        <button type="button" class="role" data-set='{"aud":""}'>Everyone</button>
+        <button type="button" class="role" data-set='{"aud":"graduates"}'>Graduate students</button>
+        <button type="button" class="role" data-set='{"aud":"postdocs"}'>Postdocs</button>
+        <button type="button" class="role" data-set='{"aud":"faculty"}'>Faculty</button>
+        <button type="button" class="role" data-set='{"aud":"teaching"}'>Teaching-focused</button>
+        <button type="button" class="role" data-set='{"aud":"staff"}'>Professional staff</button>
+      </div>
+    </div>
     <div class="links">
-      <a class="btn" href="#add">Post a job</a>
-      <a class="btn secondary" href="#rss">RSS feeds</a>
-      <a class="btn secondary" href="#boards">More job boards</a>
+      <a class="act solid" href="#add">Post a job</a>
+      <a class="act" href="#rss">RSS feeds</a>
+      <a class="act" href="#boards">More job boards</a>
     </div>
   </div>
 </header>
@@ -212,7 +232,14 @@
     });
   }
 
+  function chips() {
+    Array.prototype.forEach.call(document.querySelectorAll('.role'), function (b) {
+      var set = JSON.parse(b.dataset.set);
+      b.setAttribute('aria-pressed', Object.keys(set).every(function (k) { return el(k).value === set[k]; }) ? 'true' : 'false');
+    });
+  }
   function render() {
+    chips();
     var items = sorted(state.d.items.filter(matches)), list = el('list');
     list.innerHTML = '';
     el('count').textContent = items.length + (items.length === 1 ? ' job' : ' jobs');
@@ -282,6 +309,13 @@
     fill(el('disc'), d.disciplines);
     sourceList();
     readHash();
+    Array.prototype.forEach.call(document.querySelectorAll('.role'), function (b) {
+      b.addEventListener('click', function () {
+        var set = JSON.parse(b.dataset.set);
+        Object.keys(set).forEach(function (k) { el(k).value = set[k]; });
+        changed();
+      });
+    });
     el('post').href = issueUrl('post-a-job.yml'); ext(el('post'));
     el('wrong').href = issueUrl('wrong-list.yml'); ext(el('wrong'));
     el('suggestboard').href = issueUrl('suggest-board.yml'); ext(el('suggestboard'));
