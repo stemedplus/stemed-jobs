@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -138,6 +139,25 @@ def from_email(text: str, today: dt.date) -> Tuple[dict, List[str]]:
     return position, problems
 
 
+# Links rewritten by email security filters, unwrapped to the address they protect.
+_URLDEFENSE_V3 = re.compile(r"https://urldefense\.com/v3/__(.+?)__;[^\s)\]]*")
+_SAFELINKS = re.compile(r"https://[a-z0-9.-]*safelinks\.protection\.outlook\.com/\?url=([^&\s)\]]+)[^\s)\]]*")
+
+
+def unwrap_links(text: str) -> str:
+    """Replace Proofpoint (urldefense.com v3) and Outlook Safe Links wrappers with the original address."""
+    text = _URLDEFENSE_V3.sub(lambda m: m.group(1).replace("*", "#"), text or "")
+    return _SAFELINKS.sub(lambda m: urllib.parse.unquote(m.group(1)), text)
+
+
+_MD_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+
+
+def plain_text(text: str) -> str:
+    """The description as one line of plain text: Markdown links reduced to their words."""
+    return " ".join(_MD_LINK.sub(r"\1", unwrap_links(text)).split())
+
+
 def to_job(p: dict) -> Job:
     approved = dt.date.fromisoformat(p["approved"])
     published = f"{p['approved']}T12:00:00Z"
@@ -145,7 +165,7 @@ def to_job(p: dict) -> Job:
     if p.get("deadline") and p["deadline"].strip().lower() not in ("rolling", "none", "open until filled"):
         deadline = extract_deadline("Application deadline: " + p["deadline"], approved)
     review = extract_review_start("Review of applications begins: " + p["review"], approved) if p.get("review") else None
-    summary = " ".join(p["description"].split())
+    summary = plain_text(p["description"])
     categories, functions = classify_job(p["title"], summary)
     audiences = [AUDIENCES[a] for a in p.get("audiences", []) if a in AUDIENCES]
     disciplines = list(p.get("disciplines") or []) or classify_disciplines(p["title"], summary, ())
@@ -153,7 +173,7 @@ def to_job(p: dict) -> Job:
                url=p["url"], published=published, summary=summary, source=FEED.name, source_url=FEED.url,
                categories=with_teaching(audiences or categories, p["title"], p["institution"]), functions=functions, disciplines=disciplines,
                deadline=deadline.isoformat() if deadline else "", review_date=review.isoformat() if review else "",
-               curated=True)
+               curated=True, description=unwrap_links(p["description"]).strip())
 
 
 def load(folder: Path = FOLDER) -> FeedResult:

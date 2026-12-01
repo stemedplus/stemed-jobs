@@ -52,6 +52,10 @@
   .due { display: inline-block; margin-top: 8px; font-size: .88rem; font-weight: 600; padding: 3px 10px; border-radius: 6px; background: #eef0f3; }
   .due.soon { background: var(--soonbg); color: var(--soon); } .due.mid { background: var(--midbg); color: var(--mid); } .due.ok { background: var(--okbg); color: var(--ok); }
   .sum { margin: 8px 0 0; font-size: .94rem; }
+  details.full { margin-top: 6px; font-size: .94rem; }
+  details.full summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .88rem; }
+  details.full summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  details.full p { margin: 8px 0 0; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
   .tag { font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: #eef0f3; color: var(--ink); font-weight: 600; }
   .tag.st { background: var(--soft); color: var(--accent); }
@@ -195,7 +199,7 @@
   function matches(i) {
     var q = el('q').value.trim().toLowerCase(), a = el('aud').value, d = el('disc').value,
         p = el('posted').value, du = el('due').value, s = el('src').value;
-    if (q && (i.t + ' ' + i.org + ' ' + i.loc + ' ' + i.sum).toLowerCase().indexOf(q) === -1) return false;
+    if (q && (i.t + ' ' + i.org + ' ' + i.loc + ' ' + i.sum + ' ' + (i.full || '')).toLowerCase().indexOf(q) === -1) return false;
     if (a && i.aud.indexOf(a) === -1) return false;
     if (d && i.disc.indexOf(d) === -1) return false;
     if (p && !(i.pub && days(i.pub) >= -p)) return false;
@@ -205,12 +209,40 @@
     return true;
   }
 
+  // A posted position's whole description: paragraphs kept, Markdown [links](https://...) and bare
+  // https:// addresses made clickable. Built from text nodes, never innerHTML.
+  function linked(parent, text) {
+    var re = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"])/g, at = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > at) parent.appendChild(document.createTextNode(text.slice(at, m.index)));
+      parent.appendChild(link(m[2] || m[3], m[1] || m[3]));
+      at = re.lastIndex;
+    }
+    if (at < text.length) parent.appendChild(document.createTextNode(text.slice(at)));
+  }
+  function fullText(text, sum) {
+    var box = node('details', 'full');
+    box.appendChild(node('summary', '', 'Show full description'));
+    text.split(/\n\s*\n/).forEach(function (para) {
+      var p = node('p');
+      para.split('\n').forEach(function (line, n) { if (n) p.appendChild(document.createElement('br')); linked(p, line); });
+      box.appendChild(p);
+    });
+    box.addEventListener('toggle', function () {
+      box.firstChild.textContent = box.open ? 'Show less' : 'Show full description';
+      if (sum) sum.hidden = box.open;
+    });
+    return box;
+  }
+
   function card(i) {
     var li = document.createElement('li');
     li.appendChild(link(i.url, i.t, 't'));
     li.appendChild(node('div', 'meta', [i.org, i.loc].filter(Boolean).join(' · ')));
     var b = badge(i); if (b) li.appendChild(b);
-    if (i.sum) li.appendChild(node('p', 'sum', i.sum));
+    var sum = i.sum ? node('p', 'sum', i.sum) : null;
+    if (sum) li.appendChild(sum);
+    if (i.full) li.appendChild(fullText(i.full, sum));
     var tags = node('div', 'tags');
     i.aud.forEach(function (x) { tags.appendChild(node('span', 'tag st', audLabel(x))); });
     i.disc.forEach(function (x) { tags.appendChild(node('span', 'tag', x)); });
