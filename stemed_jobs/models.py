@@ -48,6 +48,9 @@ class Job:
     review_date: str = ""
     # True for a job from a curated feed: its categories were chosen by an editor.
     curated: bool = False
+    # The full description, paragraphs kept, for a position posted to STEMEd+ (the
+    # page can show all of it); "" for jobs read from other boards' feeds.
+    description: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)

@@ -2,7 +2,8 @@
 
 Only jobs that pass the same STEM+ education screening as the RSS feeds are listed, each with the
 disciplines it passed in. Summaries are shortened so the page loads quickly; the full posting is
-one click away.
+one click away. A position posted to STEMEd+ also carries its whole description ("full") when it
+is longer than the summary, so the page can show it in full.
 """
 import json
 import re
@@ -57,6 +58,7 @@ def board_entry(job: Job) -> Optional[dict]:
         "src": job.source,
         "sum": _short(job.summary),
         "cur": job.curated,
+        **({"full": job.description} if len(" ".join(job.description.split())) > SUMMARY_CHARS else {}),
     }
 
 
