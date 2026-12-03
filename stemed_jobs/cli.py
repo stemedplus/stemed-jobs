@@ -19,6 +19,7 @@ from stemed_jobs.feed_sources.boards import load_job_boards
 from stemed_jobs.importers.rss import fetch_all
 from stemed_jobs.storage.board_store import write_board
 from stemed_jobs.storage.html_store import write_audience_html, write_index_html
+from stemed_jobs.storage import job_pages
 from stemed_jobs.storage.json_store import write_jobs
 from stemed_jobs.storage.rss_store import ALL_FEED, AUDIENCES, write_rss_feeds
 from stemed_jobs.submitted import load as load_submitted
@@ -140,6 +141,7 @@ def main() -> int:
         feed_count = write_rss_feeds(jobs, args.feed_output)
         write_index_html(args.html_output / "index.html")
         listed = write_board(jobs, boards, args.html_output / "board.json")
+        job_pages.write(args.html_output, jobs)
         for audience in AUDIENCES:
             output_path = args.html_output / "{}-jobs.html".format(audience)
             write_audience_html(jobs, audience, boards, output_path, args.feed_base_url)
