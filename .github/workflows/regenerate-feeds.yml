@@ -57,6 +57,11 @@ jobs:
           --previous "${{ steps.pages.outputs.base_url }}"
           --feed-base-url "${{ steps.pages.outputs.base_url }}/feeds"
 
+      - name: Write the sitemap for search engines
+        run: |
+          if [ -f "$RUNNER_TEMP/stemedplus-theme/sitemap.py" ]; then
+            python "$RUNNER_TEMP/stemedplus-theme/sitemap.py" output https://stemedplus.github.io/stemed-jobs/
+          fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:

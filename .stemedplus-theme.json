@@ -10,5 +10,11 @@
   ],
   "icon_files": [
     "stemed_jobs/storage/board.html"
+  ],
+  "share": [
+    {
+      "file": "stemed_jobs/storage/board.html",
+      "url": "https://stemedplus.github.io/stemed-jobs/"
+    }
   ]
 }
