@@ -8,6 +8,7 @@ body:
     attributes:
       value: >-
         Thank you for posting to STEMEd+ Jobs. An editor reviews each position before it appears.
+        Once it is approved, it shows on the board within 24 hours (the board updates once a day).
         It stays listed until shortly after its application deadline, or for the academic hiring
         year if no deadline is given. Put the position title in the issue title too.
   - type: input
