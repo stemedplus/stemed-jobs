@@ -3,6 +3,10 @@ description: Report a job that is sorted into the wrong discipline or audience, 
 title: "Sorting: "
 labels: ["sorting"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Once a maintainer makes the change, it shows on the board within 24 hours (the board updates once a day).
   - type: input
     id: job
     attributes:
