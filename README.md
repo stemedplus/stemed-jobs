@@ -218,6 +218,8 @@ The run generates 65 filtered RSS 2.0 feeds (five audiences across 13
 disciplines) under `output/feeds/{audience}/{discipline}.xml`; for example,
 `output/feeds/graduates/chemistry.xml` (an "&" in a label is spelled "and", as
 in `faculty/history-and-philosophy-of-science.xml`). A feed with no jobs holds one placeholder item titled "No current postings", so feed readers and WordPress RSS widgets show that instead of an error; it disappears as soon as a job matches. The HTML links default to `/feeds/...`.
+
+`output/feeds/deadlines.ics` is a calendar of the upcoming application deadlines of the jobs on the board (only jobs whose posting states a deadline). [STEMEd+ Deadlines](https://stemedplus.github.io/stemed-deadlines/) combines it with the other boards' deadline calendars, and anyone can subscribe to it on its own at `https://stemedplus.github.io/stemed-jobs/feeds/deadlines.ics`.
 RSS research inclusion uses job titles only; descriptions are never used to
 qualify a research listing. The discipline-specific title signals include
 Physics Education/PER (or a physics topic paired with Education), Chemistry

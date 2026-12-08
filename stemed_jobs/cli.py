@@ -19,6 +19,7 @@ from stemed_jobs.feed_sources.boards import load_job_boards
 from stemed_jobs.importers.rss import fetch_all
 from stemed_jobs.storage.board_store import write_board
 from stemed_jobs.storage.html_store import write_audience_html, write_index_html
+from stemed_jobs.storage.ics_store import write_deadlines_ics
 from stemed_jobs.storage import job_pages
 from stemed_jobs.storage.json_store import write_jobs
 from stemed_jobs.storage.rss_store import ALL_FEED, AUDIENCES, write_rss_feeds
@@ -141,6 +142,7 @@ def main() -> int:
         feed_count = write_rss_feeds(jobs, args.feed_output)
         write_index_html(args.html_output / "index.html")
         listed = write_board(jobs, boards, args.html_output / "board.json")
+        dated = write_deadlines_ics(jobs, args.feed_output / "deadlines.ics")
         job_pages.write(args.html_output, jobs)
         for audience in AUDIENCES:
             output_path = args.html_output / "{}-jobs.html".format(audience)
@@ -152,6 +154,7 @@ def main() -> int:
     print("Wrote {} jobs from {} feed(s) to {}.".format(len(jobs), len(feeds) - len(errors), args.output))
     print("Wrote {} audience/discipline RSS feeds and {} (every job) to {}.".format(feed_count, ALL_FEED, args.feed_output))
     print("Wrote the jobs page with {} listed job(s) (board.json).".format(listed))
+    print("Wrote {} upcoming application deadline(s) to feeds/deadlines.ics.".format(dated))
     print("Wrote Pages index and audience HTML sections for {} to {}.".format(", ".join(AUDIENCES), args.html_output))
     for entry in carried.status.values():
         if "items" in entry:
