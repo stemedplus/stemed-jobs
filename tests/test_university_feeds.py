@@ -22,6 +22,31 @@ PAGEUP = b"""<?xml version="1.0"?>
   </item>
 </channel></rss>"""
 
+# The shape of a real PageUp item: a short <description>, the full posting in job:description.
+PAGEUP_FULL = b"""<?xml version="1.0"?>
+<rss version="2.0" xmlns:a10="http://www.w3.org/2005/Atom"><channel xmlns:job="http://pageuppeople.com/"><title />
+  <item><guid isPermaLink="true">https://careers.pageuppeople.com/782/cw/en-us/job/526300</guid>
+    <link>https://careers.pageuppeople.com/782/cw/en-us/job/526300</link>
+    <title>Assistant Professor</title><description>Science education</description>
+    <pubDate>Thu, 10 Dec 2026 21:00:00 Z</pubDate>
+    <job:description>&lt;p&gt;The Department of Teacher Education seeks an assistant professor of science education to prepare future K-12 science teachers and lead research on science teaching.&lt;/p&gt;</job:description>
+    <job:closingDate>Mon, 15 Feb 2027 04:55:00 GMT</job:closingDate>
+    <job:location>Michigan|East Lansing</job:location>
+    <job:businessLayer1>College Of Education</job:businessLayer1>
+  </item>
+  <item><guid isPermaLink="true">https://careers.pageuppeople.com/782/cw/en-us/job/526301</guid>
+    <link>https://careers.pageuppeople.com/782/cw/en-us/job/526301</link>
+    <title>Continuing Academic Specialist</title><description>Curriculum</description>
+    <pubDate>Thu, 10 Dec 2026 21:00:00 Z</pubDate>
+    <job:description>&lt;p&gt;Open until filled.&lt;/p&gt;</job:description>
+    <job:closingDate>Fri, 04 Aug 2028 03:55:00 GMT</job:closingDate>
+    <job:location>Michigan|In State|Detroit</job:location>
+  </item>
+</channel></rss>"""
+
+MSU = Feed("Michigan State University jobs", "https://careers.pageuppeople.com/782/cw/en-us/rss",
+           employer="Michigan State University", location="East Lansing, MI")
+
 SDSU = Feed("San Diego State University jobs", "https://careers.pageuppeople.com/873/sd/en-us/rss",
             employer="San Diego State University", location="San Diego, CA")
 
@@ -38,6 +63,16 @@ class UniversityFeedTest(unittest.TestCase):
 
     def test_other_feeds_are_unchanged(self):
         self.assertEqual(parse_feed(PAGEUP, Feed("Plain", "https://plain.example"))[0].company, "")
+
+    def test_pageup_full_description_place_and_closing_date(self):
+        first, second = parse_feed(PAGEUP_FULL, MSU)
+        self.assertIn("prepare future K-12 science teachers", first.summary)
+        self.assertTrue(first.summary.startswith("Science education. "))
+        self.assertEqual(first.location, "East Lansing, Michigan")
+        self.assertEqual(first.deadline, "2027-02-15")
+        self.assertEqual(first.company, "Michigan State University")
+        self.assertEqual(second.location, "Detroit, Michigan")
+        self.assertEqual(second.deadline, "")          # a closing date years away means open until filled
 
     def test_config_reads_employer_and_location(self):
         with tempfile.TemporaryDirectory() as d:
