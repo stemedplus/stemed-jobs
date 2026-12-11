@@ -6,7 +6,7 @@ from stemed_jobs.relevance import is_stem_education_relevant
 
 def _faculty(title):
     return Job(id=title, title=title, company="", location="", url="https://jobs.example/" + title, published="",
-               summary="", source="", source_url="", categories=["faculty", "teaching"], disciplines=["Health Education"])
+               summary="", source="", source_url="", categories=["faculty", "teaching"], functions=[], disciplines=["Health Education"])
 
 
 class ClinicalPracticeTest(unittest.TestCase):
