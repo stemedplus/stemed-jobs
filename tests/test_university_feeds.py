@@ -92,7 +92,7 @@ class UniversityFeedTest(unittest.TestCase):
     def test_every_university_feed_names_its_employer(self):
         feeds = load_feeds(Path(__file__).resolve().parent.parent / "config" / "feeds.json")
         own = [f for f in feeds if "pageuppeople.com" in f.url or "jobs.uiowa.edu" in f.url]
-        self.assertGreaterEqual(len(own), 20)
+        self.assertGreaterEqual(len(own), 90)
         for feed in own:
             self.assertTrue(feed.employer, feed.name)
             self.assertTrue(feed.location, feed.name)

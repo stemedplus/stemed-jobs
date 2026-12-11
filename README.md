@@ -129,6 +129,12 @@ usual STEM+ education screening keeps only the relevant ones. Only feeds a unive
 are added, and only where the site's robots.txt allows it: PeopleAdmin portals and the University of Michigan's
 careers feed are not used for that reason. Nothing is scraped.
 
+The PageUp feeds were found once, in December 2026, by trying every PageUp site number for a public feed
+(343 exist; 132 are on PageUp's US servers). Of those, universities with STEM education research, teacher
+preparation, or strong STEM programs were added; companies, agencies, medical-only and art schools, community
+colleges, and test sites were not. To add a university later, find its PageUp number in its careers site's
+address (`careers.pageuppeople.com/<number>/...`) and add `https://careers.pageuppeople.com/<number>/cw/en-us/rss`.
+
 **Editor-reviewed blog feeds (`"curated": true`).** The Seekers' Hub, a WordPress site that STEMEd+ Jobs has
 replaced, published approved positions as posts in a Positions category. Any feed like that can still be listed in
 `config/feeds.json` with `"curated": true`, which changes how its posts are read:
