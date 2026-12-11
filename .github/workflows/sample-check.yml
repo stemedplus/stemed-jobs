@@ -1,0 +1,13 @@
+name: University jobs sample (one time)
+on:
+  push:
+    branches: [sample-check]
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/sample_university_jobs.py
