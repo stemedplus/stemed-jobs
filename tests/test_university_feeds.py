@@ -74,6 +74,18 @@ class UniversityFeedTest(unittest.TestCase):
         self.assertEqual(second.location, "Detroit, Michigan")
         self.assertEqual(second.deadline, "")          # a closing date years away means open until filled
 
+    def test_the_field_comes_from_the_title_and_opening_not_university_boilerplate(self):
+        music = PAGEUP_FULL.replace(b"<title>Assistant Professor</title><description>Science education</description>",
+                                    b"<title>Teaching Assistant Professor, Music</title><description>Collaborative piano</description>", 1)
+        music = music.replace(b"The Department of Teacher Education seeks an assistant professor of science education to prepare future K-12 science teachers and lead research on science teaching.",
+                              b"The Music Department seeks a collaborative pianist." + b" Lorem ipsum." * 80
+                              + b" The university includes the School of Medicine and Health Sciences, and offers medical, nursing and public health programs.", 1)
+        job = parse_feed(music, MSU)[0]
+        self.assertNotIn("Health Education", job.disciplines)
+        self.assertIn("public health programs", job.summary)          # the whole posting is still kept
+        science = parse_feed(PAGEUP_FULL, MSU)[0]
+        self.assertTrue(science.disciplines)                          # a field named in the opening still counts
+
     def test_config_reads_employer_and_location(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "feeds.json"

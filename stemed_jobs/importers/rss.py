@@ -180,6 +180,7 @@ def _curated_job(entry, feed: Feed, title: str, url: str, identifier: str, publi
 
 
 PAGEUP_SUMMARY_LIMIT = 4000
+PAGEUP_FIELD_CHARS = 600
 
 
 def _pageup_location(value: str) -> str:
@@ -223,7 +224,12 @@ def parse_feed(content: bytes, feed: Feed) -> List[Job]:
         # PageUp feeds (university careers sites) keep the full posting in job:description;
         # <description> holds only a short line, too little for the relevance screening.
         pageup_text = _plain_text(entry.get("job_description", ""))
+        # The field comes from the title and the posting's opening: the rest of a university
+        # posting is boilerplate ("School of Medicine and Health Sciences", benefits) that
+        # would put a music or languages job under Health Education.
+        field_text = summary
         if pageup_text:
+            field_text = ((summary + ". ") if summary and summary not in pageup_text else "") + pageup_text[:PAGEUP_FIELD_CHARS]
             summary = ((summary + ". ") if summary and summary not in pageup_text else "") + pageup_text
             summary = summary[:PAGEUP_SUMMARY_LIMIT]
         categories, functions = classify_job(title, summary)
@@ -240,7 +246,7 @@ def parse_feed(content: bytes, feed: Feed) -> List[Job]:
         searchable = title + ". " + summary + " " + full_text
         deadline = extract_deadline(searchable, parse_day(published)) or _pageup_closing(entry, parse_day(published))
         review_start = extract_review_start(searchable, parse_day(published))
-        disciplines = classify_disciplines(title, summary, feed.disciplines)
+        disciplines = classify_disciplines(title, field_text, feed.disciplines)
         jobs.append(
             Job(
                 id=identifier,
