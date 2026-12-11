@@ -131,8 +131,8 @@ careers feed are not used for that reason. Nothing is scraped.
 
 The PageUp feeds were found once, in December 2026, by trying every PageUp site number for a public feed
 (343 exist; 132 are on PageUp's US servers). Of those, universities with STEM education research, teacher
-preparation, or strong STEM programs were added; companies, agencies, medical-only and art schools, community
-colleges, and test sites were not. To add a university later, find its PageUp number in its careers site's
+preparation, or strong STEM programs were added; community colleges (for two-year teaching jobs) were added too; companies, agencies, medical-only and art
+schools, and test sites were not. To add a university later, find its PageUp number in its careers site's
 address (`careers.pageuppeople.com/<number>/...`) and add `https://careers.pageuppeople.com/<number>/cw/en-us/rss`.
 
 **Editor-reviewed blog feeds (`"curated": true`).** The Seekers' Hub, a WordPress site that STEMEd+ Jobs has
