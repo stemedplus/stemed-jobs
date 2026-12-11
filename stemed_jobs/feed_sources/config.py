@@ -36,6 +36,9 @@ def load_feeds(path: Path) -> List[Feed]:
         curated = item.get("curated", False)
         if not isinstance(curated, bool):
             raise ValueError("Feed '{}' curated must be true or false.".format(name))
+        employer, location = item.get("employer", ""), item.get("location", "")
+        if not isinstance(employer, str) or not isinstance(location, str):
+            raise ValueError("Feed '{}' employer and location must be text.".format(name))
         feeds.append(
             Feed(
                 name=name.strip(),
@@ -43,6 +46,8 @@ def load_feeds(path: Path) -> List[Feed]:
                 disciplines=tuple(disciplines),
                 retain_days=retain_days,
                 curated=curated,
+                employer=employer.strip(),
+                location=location.strip(),
             )
         )
 

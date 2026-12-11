@@ -196,7 +196,12 @@ def parse_feed(content: bytes, feed: Feed) -> List[Job]:
             continue
         summary = _plain_text(entry.get("summary", ""))
         categories, functions = classify_job(title, summary)
-        categories = with_teaching(categories, title, _plain_text(entry.get("job_listing_company") or entry.get("author", "")))
+        # WP Job Manager boards (e.g. jobRxiv) put the employer and place in
+        # job_listing:* elements; dc:creator there is only the poster. A university's
+        # own feed names neither, so its configured employer and place fill in.
+        company = _plain_text(entry.get("job_listing_company") or entry.get("author", "")) or feed.employer
+        location = _plain_text(entry.get("job_listing_location") or entry.get("location", "")) or feed.location
+        categories = with_teaching(categories, title, company)
         # The full text (content:encoded) often has the deadline the short summary cuts off.
         full_text = " ".join(_plain_text(part.get("value", "")) for part in entry.get("content", []) or [])
         published = _published(entry)
@@ -208,10 +213,8 @@ def parse_feed(content: bytes, feed: Feed) -> List[Job]:
             Job(
                 id=identifier,
                 title=title,
-                # WP Job Manager boards (e.g. jobRxiv) put the employer and place in
-                # job_listing:* elements; dc:creator there is only the poster.
-                company=_plain_text(entry.get("job_listing_company") or entry.get("author", "")),
-                location=_plain_text(entry.get("job_listing_location") or entry.get("location", "")),
+                company=company,
+                location=location,
                 url=url,
                 published=published,
                 summary=summary,

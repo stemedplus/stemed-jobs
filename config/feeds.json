@@ -3,18 +3,24 @@
     {
       "name": "PER Jobs",
       "url": "https://perjobs.blogspot.com/feeds/posts/default?alt=rss&max-results=100",
-      "disciplines": ["Physics"]
+      "disciplines": [
+        "Physics"
+      ]
     },
     {
       "name": "AAPT Career Center",
       "url": "https://careers.aapt.org/jobsrss/?countrycode=US",
-      "disciplines": ["Physics"],
+      "disciplines": [
+        "Physics"
+      ],
       "retain_days": 90
     },
     {
       "name": "AGU Career Center",
       "url": "https://findajob.agu.org/jobsrss/?countrycode=US",
-      "disciplines": ["Earth Science"],
+      "disciplines": [
+        "Earth Science"
+      ],
       "retain_days": 90
     },
     {
@@ -25,37 +31,50 @@
     {
       "name": "Chronicle Careers - Mathematics",
       "url": "https://jobs.chronicle.com/jobsrss/?PositionType=79&countrycode=US",
-      "disciplines": ["Mathematics"],
+      "disciplines": [
+        "Mathematics"
+      ],
       "retain_days": 90
     },
     {
       "name": "Chronicle Careers - Engineering",
       "url": "https://jobs.chronicle.com/jobsrss/?PositionType=77&countrycode=US",
-      "disciplines": ["Engineering"],
+      "disciplines": [
+        "Engineering"
+      ],
       "retain_days": 90
     },
     {
       "name": "Chronicle Careers - Biology & Life Sciences",
       "url": "https://jobs.chronicle.com/jobsrss/?PositionType=73&countrycode=US",
-      "disciplines": ["Bioscience"],
+      "disciplines": [
+        "Bioscience"
+      ],
       "retain_days": 90
     },
     {
       "name": "Chronicle Careers - Chemistry",
       "url": "https://jobs.chronicle.com/jobsrss/?PositionType=75&countrycode=US",
-      "disciplines": ["Chemistry"],
+      "disciplines": [
+        "Chemistry"
+      ],
       "retain_days": 90
     },
     {
       "name": "Chronicle Careers - Physics & Space Sciences",
       "url": "https://jobs.chronicle.com/jobsrss/?PositionType=81&countrycode=US",
-      "disciplines": ["Astronomy & Space Science", "Physics"],
+      "disciplines": [
+        "Astronomy & Space Science",
+        "Physics"
+      ],
       "retain_days": 90
     },
     {
       "name": "Chronicle Careers - Agriculture & Animal Sciences",
       "url": "https://jobs.chronicle.com/jobsrss/?PositionType=72&countrycode=US",
-      "disciplines": ["Agriculture"],
+      "disciplines": [
+        "Agriculture"
+      ],
       "retain_days": 90
     },
     {
@@ -190,12 +209,16 @@
     {
       "name": "MathJobs",
       "url": "https://www.mathjobs.org/jobs?joblst------rss",
-      "disciplines": ["Mathematics"]
+      "disciplines": [
+        "Mathematics"
+      ]
     },
     {
       "name": "Physics Today Jobs",
       "url": "https://jobs.physicstoday.org/jobsrss/?countrycode=US",
-      "disciplines": ["Physics"],
+      "disciplines": [
+        "Physics"
+      ],
       "retain_days": 90
     },
     {
@@ -287,6 +310,156 @@
       "name": "APS Employment Network",
       "url": "https://jobs.psychologicalscience.org/rss",
       "retain_days": 90
+    },
+    {
+      "name": "San Diego State University jobs",
+      "url": "https://careers.pageuppeople.com/873/sd/en-us/rss",
+      "employer": "San Diego State University",
+      "location": "San Diego, CA"
+    },
+    {
+      "name": "California State University San Marcos jobs",
+      "url": "https://careers.pageuppeople.com/873/sm/en-us/rss",
+      "employer": "California State University San Marcos",
+      "location": "San Marcos, CA"
+    },
+    {
+      "name": "California State University, Long Beach jobs",
+      "url": "https://careers.pageuppeople.com/873/lb/en-us/rss",
+      "employer": "California State University, Long Beach",
+      "location": "Long Beach, CA"
+    },
+    {
+      "name": "California State University, Fullerton jobs",
+      "url": "https://careers.pageuppeople.com/873/fl/en-us/rss",
+      "employer": "California State University, Fullerton",
+      "location": "Fullerton, CA"
+    },
+    {
+      "name": "California State University, Northridge jobs",
+      "url": "https://careers.pageuppeople.com/873/nr/en-us/rss",
+      "employer": "California State University, Northridge",
+      "location": "Northridge, CA"
+    },
+    {
+      "name": "California State University, Los Angeles jobs",
+      "url": "https://careers.pageuppeople.com/873/la/en-us/rss",
+      "employer": "California State University, Los Angeles",
+      "location": "Los Angeles, CA"
+    },
+    {
+      "name": "California State Polytechnic University, Pomona jobs",
+      "url": "https://careers.pageuppeople.com/873/po/en-us/rss",
+      "employer": "California State Polytechnic University, Pomona",
+      "location": "Pomona, CA"
+    },
+    {
+      "name": "San José State University jobs",
+      "url": "https://careers.pageuppeople.com/873/sj/en-us/rss",
+      "employer": "San José State University",
+      "location": "San José, CA"
+    },
+    {
+      "name": "California State University, Fresno jobs",
+      "url": "https://careers.pageuppeople.com/873/fr/en-us/rss",
+      "employer": "California State University, Fresno",
+      "location": "Fresno, CA"
+    },
+    {
+      "name": "California State University, Sacramento jobs",
+      "url": "https://careers.pageuppeople.com/873/sa/en-us/rss",
+      "employer": "California State University, Sacramento",
+      "location": "Sacramento, CA"
+    },
+    {
+      "name": "California State University, Chico jobs",
+      "url": "https://careers.pageuppeople.com/873/ch/en-us/rss",
+      "employer": "California State University, Chico",
+      "location": "Chico, CA"
+    },
+    {
+      "name": "San Francisco State University jobs",
+      "url": "https://careers.pageuppeople.com/873/sf/en-us/rss",
+      "employer": "San Francisco State University",
+      "location": "San Francisco, CA"
+    },
+    {
+      "name": "Virginia Tech jobs",
+      "url": "https://careers.pageuppeople.com/968/cw/en-us/rss",
+      "employer": "Virginia Tech",
+      "location": "Blacksburg, VA"
+    },
+    {
+      "name": "George Mason University jobs",
+      "url": "https://careers.pageuppeople.com/1128/cw/en-us/rss",
+      "employer": "George Mason University",
+      "location": "Fairfax, VA"
+    },
+    {
+      "name": "Kenyon College jobs",
+      "url": "https://careers.pageuppeople.com/695/cw/en-us/rss",
+      "employer": "Kenyon College",
+      "location": "Gambier, OH"
+    },
+    {
+      "name": "Ferris State University jobs",
+      "url": "https://careersmanager.pageuppeople.com/1010/cw/en-us/rss",
+      "employer": "Ferris State University",
+      "location": "Big Rapids, MI"
+    },
+    {
+      "name": "University of Iowa jobs - College of Liberal Arts & Sciences",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/11/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - College of Education",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/14/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - College of Engineering",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/15/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - College of Dentistry",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/13/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - College of Nursing",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/18/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - College of Pharmacy",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/19/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - College of Public Health",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/20/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - Carver College of Medicine",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/17/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - Graduate College",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/29/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
     }
   ]
 }
