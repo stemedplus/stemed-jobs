@@ -120,6 +120,21 @@ poster's name and email are never kept. To change or take down a position, edit 
 `submitted/`. Create the `approved` and `position: add` labels once, and turn on "Allow GitHub Actions to create
 and approve pull requests" (Settings > Actions > General > Workflow permissions).
 
+**University job feeds (`"employer"` and `"location"`).** Some universities publish their own openings as RSS:
+every campus on PageUp (for example `https://careers.pageuppeople.com/873/sd/en-us/rss` for San Diego State), and
+the University of Iowa's college feeds. Their items don't name the employer or place, so the feed's entry in
+`config/feeds.json` gives them, as `"employer": "San Diego State University"` and `"location": "San Diego, CA"`; an
+item that names its own employer keeps it. These feeds list every opening (custodians, coaches, nurses), and the
+usual STEM+ education screening keeps only the relevant ones. Only feeds a university publishes for anyone to use
+are added, and only where the site's robots.txt allows it: PeopleAdmin portals and the University of Michigan's
+careers feed are not used for that reason. Nothing is scraped.
+
+The PageUp feeds were found once, in December 2026, by trying every PageUp site number for a public feed
+(343 exist; 132 are on PageUp's US servers). Of those, universities with STEM education research, teacher
+preparation, or strong STEM programs were added; community colleges (for two-year teaching jobs) were added too; companies, agencies, medical-only and art
+schools, and test sites were not. To add a university later, find its PageUp number in its careers site's
+address (`careers.pageuppeople.com/<number>/...`) and add `https://careers.pageuppeople.com/<number>/cw/en-us/rss`.
+
 **Editor-reviewed blog feeds (`"curated": true`).** The Seekers' Hub, a WordPress site that STEMEd+ Jobs has
 replaced, published approved positions as posts in a Positions category. Any feed like that can still be listed in
 `config/feeds.json` with `"curated": true`, which changes how its posts are read:

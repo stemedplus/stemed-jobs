@@ -1,3 +1,4 @@
+import email.utils
 from html.parser import HTMLParser
 import gzip
 import re
@@ -178,6 +179,30 @@ def _curated_job(entry, feed: Feed, title: str, url: str, identifier: str, publi
     )
 
 
+PAGEUP_SUMMARY_LIMIT = 4000
+
+
+def _pageup_location(value: str) -> str:
+    """PageUp gives a place as "Michigan|East Lansing" (largest first): show "East Lansing, Michigan"."""
+    parts = [p.strip() for p in _plain_text(value or "").split("|") if p.strip() and p.strip().lower() not in ("in state", "out of state")]
+    return ", ".join(reversed(parts))
+
+
+def _pageup_closing(entry, published_day):
+    """A PageUp job:closingDate, as a deadline, unless it's a far-off placeholder for "open until filled"."""
+    raw = entry.get("job_closingdate", "")
+    if not raw:
+        return None
+    try:
+        day = email.utils.parsedate_to_datetime(raw).date()
+    except (TypeError, ValueError, IndexError):
+        return None
+    start = published_day or day
+    if day < start or (day - start).days > 400:
+        return None
+    return day
+
+
 def parse_feed(content: bytes, feed: Feed) -> List[Job]:
     parsed = feedparser.parse(content)
     if parsed.bozo and not parsed.entries:
@@ -195,23 +220,33 @@ def parse_feed(content: bytes, feed: Feed) -> List[Job]:
             jobs.append(_curated_job(entry, feed, title, url, identifier, _published(entry)))
             continue
         summary = _plain_text(entry.get("summary", ""))
+        # PageUp feeds (university careers sites) keep the full posting in job:description;
+        # <description> holds only a short line, too little for the relevance screening.
+        pageup_text = _plain_text(entry.get("job_description", ""))
+        if pageup_text:
+            summary = ((summary + ". ") if summary and summary not in pageup_text else "") + pageup_text
+            summary = summary[:PAGEUP_SUMMARY_LIMIT]
         categories, functions = classify_job(title, summary)
-        categories = with_teaching(categories, title, _plain_text(entry.get("job_listing_company") or entry.get("author", "")))
+        # WP Job Manager boards (e.g. jobRxiv) put the employer and place in
+        # job_listing:* elements; dc:creator there is only the poster. A university's
+        # own feed names neither, so its configured employer and place fill in.
+        company = _plain_text(entry.get("job_listing_company") or entry.get("author", "")) or feed.employer
+        location = (_plain_text(entry.get("job_listing_location") or entry.get("location", ""))
+                    or _pageup_location(entry.get("job_location", "")) or feed.location)
+        categories = with_teaching(categories, title, company)
         # The full text (content:encoded) often has the deadline the short summary cuts off.
         full_text = " ".join(_plain_text(part.get("value", "")) for part in entry.get("content", []) or [])
         published = _published(entry)
         searchable = title + ". " + summary + " " + full_text
-        deadline = extract_deadline(searchable, parse_day(published))
+        deadline = extract_deadline(searchable, parse_day(published)) or _pageup_closing(entry, parse_day(published))
         review_start = extract_review_start(searchable, parse_day(published))
         disciplines = classify_disciplines(title, summary, feed.disciplines)
         jobs.append(
             Job(
                 id=identifier,
                 title=title,
-                # WP Job Manager boards (e.g. jobRxiv) put the employer and place in
-                # job_listing:* elements; dc:creator there is only the poster.
-                company=_plain_text(entry.get("job_listing_company") or entry.get("author", "")),
-                location=_plain_text(entry.get("job_listing_location") or entry.get("location", "")),
+                company=company,
+                location=location,
                 url=url,
                 published=published,
                 summary=summary,

@@ -19,6 +19,10 @@ class Feed:
     # details, and the keyword relevance screening is skipped because an editor
     # already approved it.
     curated: bool = False
+    # For one employer's own job feed (a university careers site), whose items
+    # don't name the employer or place: used when an item gives none.
+    employer: str = ""
+    location: str = ""
 
 
 @dataclass(frozen=True)

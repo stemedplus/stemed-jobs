@@ -3,18 +3,24 @@
     {
       "name": "PER Jobs",
       "url": "https://perjobs.blogspot.com/feeds/posts/default?alt=rss&max-results=100",
-      "disciplines": ["Physics"]
+      "disciplines": [
+        "Physics"
+      ]
     },
     {
       "name": "AAPT Career Center",
       "url": "https://careers.aapt.org/jobsrss/?countrycode=US",
-      "disciplines": ["Physics"],
+      "disciplines": [
+        "Physics"
+      ],
       "retain_days": 90
     },
     {
       "name": "AGU Career Center",
       "url": "https://findajob.agu.org/jobsrss/?countrycode=US",
-      "disciplines": ["Earth Science"],
+      "disciplines": [
+        "Earth Science"
+      ],
       "retain_days": 90
     },
     {
@@ -25,37 +31,50 @@
     {
       "name": "Chronicle Careers - Mathematics",
       "url": "https://jobs.chronicle.com/jobsrss/?PositionType=79&countrycode=US",
-      "disciplines": ["Mathematics"],
+      "disciplines": [
+        "Mathematics"
+      ],
       "retain_days": 90
     },
     {
       "name": "Chronicle Careers - Engineering",
       "url": "https://jobs.chronicle.com/jobsrss/?PositionType=77&countrycode=US",
-      "disciplines": ["Engineering"],
+      "disciplines": [
+        "Engineering"
+      ],
       "retain_days": 90
     },
     {
       "name": "Chronicle Careers - Biology & Life Sciences",
       "url": "https://jobs.chronicle.com/jobsrss/?PositionType=73&countrycode=US",
-      "disciplines": ["Bioscience"],
+      "disciplines": [
+        "Bioscience"
+      ],
       "retain_days": 90
     },
     {
       "name": "Chronicle Careers - Chemistry",
       "url": "https://jobs.chronicle.com/jobsrss/?PositionType=75&countrycode=US",
-      "disciplines": ["Chemistry"],
+      "disciplines": [
+        "Chemistry"
+      ],
       "retain_days": 90
     },
     {
       "name": "Chronicle Careers - Physics & Space Sciences",
       "url": "https://jobs.chronicle.com/jobsrss/?PositionType=81&countrycode=US",
-      "disciplines": ["Astronomy & Space Science", "Physics"],
+      "disciplines": [
+        "Astronomy & Space Science",
+        "Physics"
+      ],
       "retain_days": 90
     },
     {
       "name": "Chronicle Careers - Agriculture & Animal Sciences",
       "url": "https://jobs.chronicle.com/jobsrss/?PositionType=72&countrycode=US",
-      "disciplines": ["Agriculture"],
+      "disciplines": [
+        "Agriculture"
+      ],
       "retain_days": 90
     },
     {
@@ -190,12 +209,16 @@
     {
       "name": "MathJobs",
       "url": "https://www.mathjobs.org/jobs?joblst------rss",
-      "disciplines": ["Mathematics"]
+      "disciplines": [
+        "Mathematics"
+      ]
     },
     {
       "name": "Physics Today Jobs",
       "url": "https://jobs.physicstoday.org/jobsrss/?countrycode=US",
-      "disciplines": ["Physics"],
+      "disciplines": [
+        "Physics"
+      ],
       "retain_days": 90
     },
     {
@@ -287,6 +310,654 @@
       "name": "APS Employment Network",
       "url": "https://jobs.psychologicalscience.org/rss",
       "retain_days": 90
+    },
+    {
+      "name": "San Diego State University jobs",
+      "url": "https://careers.pageuppeople.com/873/sd/en-us/rss",
+      "employer": "San Diego State University",
+      "location": "San Diego, CA"
+    },
+    {
+      "name": "California State University San Marcos jobs",
+      "url": "https://careers.pageuppeople.com/873/sm/en-us/rss",
+      "employer": "California State University San Marcos",
+      "location": "San Marcos, CA"
+    },
+    {
+      "name": "California State University, Long Beach jobs",
+      "url": "https://careers.pageuppeople.com/873/lb/en-us/rss",
+      "employer": "California State University, Long Beach",
+      "location": "Long Beach, CA"
+    },
+    {
+      "name": "California State University, Fullerton jobs",
+      "url": "https://careers.pageuppeople.com/873/fl/en-us/rss",
+      "employer": "California State University, Fullerton",
+      "location": "Fullerton, CA"
+    },
+    {
+      "name": "California State University, Northridge jobs",
+      "url": "https://careers.pageuppeople.com/873/nr/en-us/rss",
+      "employer": "California State University, Northridge",
+      "location": "Northridge, CA"
+    },
+    {
+      "name": "California State University, Los Angeles jobs",
+      "url": "https://careers.pageuppeople.com/873/la/en-us/rss",
+      "employer": "California State University, Los Angeles",
+      "location": "Los Angeles, CA"
+    },
+    {
+      "name": "California State Polytechnic University, Pomona jobs",
+      "url": "https://careers.pageuppeople.com/873/po/en-us/rss",
+      "employer": "California State Polytechnic University, Pomona",
+      "location": "Pomona, CA"
+    },
+    {
+      "name": "San José State University jobs",
+      "url": "https://careers.pageuppeople.com/873/sj/en-us/rss",
+      "employer": "San José State University",
+      "location": "San José, CA"
+    },
+    {
+      "name": "California State University, Fresno jobs",
+      "url": "https://careers.pageuppeople.com/873/fr/en-us/rss",
+      "employer": "California State University, Fresno",
+      "location": "Fresno, CA"
+    },
+    {
+      "name": "California State University, Sacramento jobs",
+      "url": "https://careers.pageuppeople.com/873/sa/en-us/rss",
+      "employer": "California State University, Sacramento",
+      "location": "Sacramento, CA"
+    },
+    {
+      "name": "California State University, Chico jobs",
+      "url": "https://careers.pageuppeople.com/873/ch/en-us/rss",
+      "employer": "California State University, Chico",
+      "location": "Chico, CA"
+    },
+    {
+      "name": "San Francisco State University jobs",
+      "url": "https://careers.pageuppeople.com/873/sf/en-us/rss",
+      "employer": "San Francisco State University",
+      "location": "San Francisco, CA"
+    },
+    {
+      "name": "Michigan State University jobs",
+      "url": "https://careers.pageuppeople.com/782/cw/en-us/rss",
+      "employer": "Michigan State University",
+      "location": "East Lansing, MI"
+    },
+    {
+      "name": "Virginia Tech jobs",
+      "url": "https://careers.pageuppeople.com/968/cw/en-us/rss",
+      "employer": "Virginia Tech",
+      "location": "Blacksburg, VA"
+    },
+    {
+      "name": "George Mason University jobs",
+      "url": "https://careers.pageuppeople.com/1128/cw/en-us/rss",
+      "employer": "George Mason University",
+      "location": "Fairfax, VA"
+    },
+    {
+      "name": "Kenyon College jobs",
+      "url": "https://careers.pageuppeople.com/695/cw/en-us/rss",
+      "employer": "Kenyon College",
+      "location": "Gambier, OH"
+    },
+    {
+      "name": "Ferris State University jobs",
+      "url": "https://careersmanager.pageuppeople.com/1010/cw/en-us/rss",
+      "employer": "Ferris State University",
+      "location": "Big Rapids, MI"
+    },
+    {
+      "name": "University of Iowa jobs - College of Liberal Arts & Sciences",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/11/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - College of Education",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/14/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - College of Engineering",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/15/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - College of Dentistry",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/13/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - College of Nursing",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/18/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - College of Pharmacy",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/19/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - College of Public Health",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/20/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - Carver College of Medicine",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/17/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "University of Iowa jobs - Graduate College",
+      "url": "http://jobs.uiowa.edu/jobSearch/rss/feeds/faculty/depts/29/faculty.xml",
+      "employer": "University of Iowa",
+      "location": "Iowa City, IA"
+    },
+    {
+      "name": "The University of Alabama jobs",
+      "url": "https://careers.pageuppeople.com/669/cw/en-us/rss",
+      "employer": "The University of Alabama",
+      "location": "Tuscaloosa, AL"
+    },
+    {
+      "name": "University of Florida jobs",
+      "url": "https://careers.pageuppeople.com/674/cw/en-us/rss",
+      "employer": "University of Florida",
+      "location": "Gainesville, FL"
+    },
+    {
+      "name": "Pepperdine University jobs",
+      "url": "https://careers.pageuppeople.com/676/cw/en-us/rss",
+      "employer": "Pepperdine University",
+      "location": "Malibu, CA"
+    },
+    {
+      "name": "Teachers College, Columbia University jobs",
+      "url": "https://careers.pageuppeople.com/677/cw/en-us/rss",
+      "employer": "Teachers College, Columbia University",
+      "location": "New York, NY"
+    },
+    {
+      "name": "University of Oregon jobs",
+      "url": "https://careers.pageuppeople.com/726/cw/en-us/rss",
+      "employer": "University of Oregon",
+      "location": "Eugene, OR"
+    },
+    {
+      "name": "Kansas State University jobs",
+      "url": "https://careers.pageuppeople.com/742/cw/en-us/rss",
+      "employer": "Kansas State University",
+      "location": "Manhattan, KS"
+    },
+    {
+      "name": "The Citadel jobs",
+      "url": "https://careers.pageuppeople.com/743/cw/en-us/rss",
+      "employer": "The Citadel",
+      "location": "Charleston, SC"
+    },
+    {
+      "name": "University of Alaska jobs",
+      "url": "https://careers.pageuppeople.com/751/cw/en-us/rss",
+      "employer": "University of Alaska",
+      "location": "Alaska"
+    },
+    {
+      "name": "Seton Hall University jobs",
+      "url": "https://careers.pageuppeople.com/763/cw/en-us/rss",
+      "employer": "Seton Hall University",
+      "location": "South Orange, NJ"
+    },
+    {
+      "name": "Mississippi State University jobs",
+      "url": "https://careers.pageuppeople.com/773/cw/en-us/rss",
+      "employer": "Mississippi State University",
+      "location": "Starkville, MS"
+    },
+    {
+      "name": "Rollins College jobs",
+      "url": "https://careers.pageuppeople.com/777/cw/en-us/rss",
+      "employer": "Rollins College",
+      "location": "Winter Park, FL"
+    },
+    {
+      "name": "University of Maryland, Baltimore County jobs",
+      "url": "https://careers.pageuppeople.com/786/cw/en-us/rss",
+      "employer": "University of Maryland, Baltimore County",
+      "location": "Baltimore, MD"
+    },
+    {
+      "name": "Widener University jobs",
+      "url": "https://careers.pageuppeople.com/789/cw/en-us/rss",
+      "employer": "Widener University",
+      "location": "Chester, PA"
+    },
+    {
+      "name": "Western Washington University jobs",
+      "url": "https://careers.pageuppeople.com/793/cw/en-us/rss",
+      "employer": "Western Washington University",
+      "location": "Bellingham, WA"
+    },
+    {
+      "name": "Drexel University jobs",
+      "url": "https://careers.pageuppeople.com/820/cw/en-us/rss",
+      "employer": "Drexel University",
+      "location": "Philadelphia, PA"
+    },
+    {
+      "name": "Jacksonville State University jobs",
+      "url": "https://careers.pageuppeople.com/821/cw/en-us/rss",
+      "employer": "Jacksonville State University",
+      "location": "Jacksonville, AL"
+    },
+    {
+      "name": "University of Massachusetts jobs",
+      "url": "https://careers.pageuppeople.com/822/cw/en-us/rss",
+      "employer": "University of Massachusetts",
+      "location": "Massachusetts"
+    },
+    {
+      "name": "University of Delaware jobs",
+      "url": "https://careers.pageuppeople.com/858/cw/en-us/rss",
+      "employer": "University of Delaware",
+      "location": "Newark, DE"
+    },
+    {
+      "name": "Rowan University jobs",
+      "url": "https://careers.pageuppeople.com/860/cw/en-us/rss",
+      "employer": "Rowan University",
+      "location": "Glassboro, NJ"
+    },
+    {
+      "name": "Texas Christian University jobs",
+      "url": "https://careers.pageuppeople.com/862/cw/en-us/rss",
+      "employer": "Texas Christian University",
+      "location": "Fort Worth, TX"
+    },
+    {
+      "name": "Lehigh University jobs",
+      "url": "https://careers.pageuppeople.com/865/cw/en-us/rss",
+      "employer": "Lehigh University",
+      "location": "Bethlehem, PA"
+    },
+    {
+      "name": "Marist University jobs",
+      "url": "https://careers.pageuppeople.com/870/cw/en-us/rss",
+      "employer": "Marist University",
+      "location": "Poughkeepsie, NY"
+    },
+    {
+      "name": "Quinnipiac University jobs",
+      "url": "https://careers.pageuppeople.com/871/cw/en-us/rss",
+      "employer": "Quinnipiac University",
+      "location": "Hamden, CT"
+    },
+    {
+      "name": "University of Dayton jobs",
+      "url": "https://careers.pageuppeople.com/875/cw/en-us/rss",
+      "employer": "University of Dayton",
+      "location": "Dayton, OH"
+    },
+    {
+      "name": "Yeshiva University jobs",
+      "url": "https://careers.pageuppeople.com/876/cw/en-us/rss",
+      "employer": "Yeshiva University",
+      "location": "New York, NY"
+    },
+    {
+      "name": "University of Wisconsin–Madison jobs",
+      "url": "https://careers.pageuppeople.com/883/cw/en-us/rss",
+      "employer": "University of Wisconsin–Madison",
+      "location": "Madison, WI"
+    },
+    {
+      "name": "Columbia University jobs",
+      "url": "https://careers.pageuppeople.com/884/cw/en-us/rss",
+      "employer": "Columbia University",
+      "location": "New York, NY"
+    },
+    {
+      "name": "University of Denver jobs",
+      "url": "https://careers.pageuppeople.com/885/cw/en-us/rss",
+      "employer": "University of Denver",
+      "location": "Denver, CO"
+    },
+    {
+      "name": "University of Connecticut jobs",
+      "url": "https://careers.pageuppeople.com/967/cw/en-us/rss",
+      "employer": "University of Connecticut",
+      "location": "Storrs, CT"
+    },
+    {
+      "name": "Boise State University jobs",
+      "url": "https://careers.pageuppeople.com/978/cw/en-us/rss",
+      "employer": "Boise State University",
+      "location": "Boise, ID"
+    },
+    {
+      "name": "Bates College jobs",
+      "url": "https://careers.pageuppeople.com/980/cw/en-us/rss",
+      "employer": "Bates College",
+      "location": "Lewiston, ME"
+    },
+    {
+      "name": "University of West Florida jobs",
+      "url": "https://careers.pageuppeople.com/997/cw/en-us/rss",
+      "employer": "University of West Florida",
+      "location": "Pensacola, FL"
+    },
+    {
+      "name": "Rensselaer Polytechnic Institute jobs",
+      "url": "https://careers.pageuppeople.com/1011/cw/en-us/rss",
+      "employer": "Rensselaer Polytechnic Institute",
+      "location": "Troy, NY"
+    },
+    {
+      "name": "The University of Alabama in Huntsville jobs",
+      "url": "https://careers.pageuppeople.com/1012/cw/en-us/rss",
+      "employer": "The University of Alabama in Huntsville",
+      "location": "Huntsville, AL"
+    },
+    {
+      "name": "Nova Southeastern University jobs",
+      "url": "https://careers.pageuppeople.com/1020/cw/en-us/rss",
+      "employer": "Nova Southeastern University",
+      "location": "Fort Lauderdale, FL"
+    },
+    {
+      "name": "Michigan Technological University jobs",
+      "url": "https://careers.pageuppeople.com/1021/cw/en-us/rss",
+      "employer": "Michigan Technological University",
+      "location": "Houghton, MI"
+    },
+    {
+      "name": "Illinois State University jobs",
+      "url": "https://careers.pageuppeople.com/1028/cw/en-us/rss",
+      "employer": "Illinois State University",
+      "location": "Normal, IL"
+    },
+    {
+      "name": "Middle Tennessee State University jobs",
+      "url": "https://careers.pageuppeople.com/1047/cw/en-us/rss",
+      "employer": "Middle Tennessee State University",
+      "location": "Murfreesboro, TN"
+    },
+    {
+      "name": "Indiana Wesleyan University jobs",
+      "url": "https://careers.pageuppeople.com/1053/cw/en-us/rss",
+      "employer": "Indiana Wesleyan University",
+      "location": "Marion, IN"
+    },
+    {
+      "name": "Stanford University jobs",
+      "url": "https://careers.pageuppeople.com/1054/cw/en-us/rss",
+      "employer": "Stanford University",
+      "location": "Stanford, CA"
+    },
+    {
+      "name": "South Carolina State University jobs",
+      "url": "https://careers.pageuppeople.com/1078/cw/en-us/rss",
+      "employer": "South Carolina State University",
+      "location": "Orangeburg, SC"
+    },
+    {
+      "name": "The University of Toledo jobs",
+      "url": "https://careers.pageuppeople.com/1086/cw/en-us/rss",
+      "employer": "The University of Toledo",
+      "location": "Toledo, OH"
+    },
+    {
+      "name": "Occidental College jobs",
+      "url": "https://careers.pageuppeople.com/1087/cw/en-us/rss",
+      "employer": "Occidental College",
+      "location": "Los Angeles, CA"
+    },
+    {
+      "name": "Washburn University jobs",
+      "url": "https://careers.pageuppeople.com/1091/cw/en-us/rss",
+      "employer": "Washburn University",
+      "location": "Topeka, KS"
+    },
+    {
+      "name": "Eastern Michigan University jobs",
+      "url": "https://careers.pageuppeople.com/1092/cw/en-us/rss",
+      "employer": "Eastern Michigan University",
+      "location": "Ypsilanti, MI"
+    },
+    {
+      "name": "Meredith College jobs",
+      "url": "https://careers.pageuppeople.com/1093/cw/en-us/rss",
+      "employer": "Meredith College",
+      "location": "Raleigh, NC"
+    },
+    {
+      "name": "Eastern Kentucky University jobs",
+      "url": "https://careers.pageuppeople.com/1094/cw/en-us/rss",
+      "employer": "Eastern Kentucky University",
+      "location": "Richmond, KY"
+    },
+    {
+      "name": "Drake University jobs",
+      "url": "https://careers.pageuppeople.com/1095/cw/en-us/rss",
+      "employer": "Drake University",
+      "location": "Des Moines, IA"
+    },
+    {
+      "name": "Stockton University jobs",
+      "url": "https://careers.pageuppeople.com/1127/cw/en-us/rss",
+      "employer": "Stockton University",
+      "location": "Galloway, NJ"
+    },
+    {
+      "name": "Lake Superior State University jobs",
+      "url": "https://careers.pageuppeople.com/1130/cw/en-us/rss",
+      "employer": "Lake Superior State University",
+      "location": "Sault Ste. Marie, MI"
+    },
+    {
+      "name": "Elon University jobs",
+      "url": "https://careers.pageuppeople.com/1131/cw/en-us/rss",
+      "employer": "Elon University",
+      "location": "Elon, NC"
+    },
+    {
+      "name": "University of North Dakota jobs",
+      "url": "https://careers.pageuppeople.com/1132/cw/en-us/rss",
+      "employer": "University of North Dakota",
+      "location": "Grand Forks, ND"
+    },
+    {
+      "name": "Oklahoma City University jobs",
+      "url": "https://careers.pageuppeople.com/1133/cw/en-us/rss",
+      "employer": "Oklahoma City University",
+      "location": "Oklahoma City, OK"
+    },
+    {
+      "name": "New Mexico State University jobs",
+      "url": "https://careers.pageuppeople.com/1134/cw/en-us/rss",
+      "employer": "New Mexico State University",
+      "location": "Las Cruces, NM"
+    },
+    {
+      "name": "James Madison University jobs",
+      "url": "https://careers.pageuppeople.com/1144/cw/en-us/rss",
+      "employer": "James Madison University",
+      "location": "Harrisonburg, VA"
+    },
+    {
+      "name": "University of Mary Washington jobs",
+      "url": "https://careers.pageuppeople.com/1145/cw/en-us/rss",
+      "employer": "University of Mary Washington",
+      "location": "Fredericksburg, VA"
+    },
+    {
+      "name": "University of Southern Indiana jobs",
+      "url": "https://careers.pageuppeople.com/1146/cw/en-us/rss",
+      "employer": "University of Southern Indiana",
+      "location": "Evansville, IN"
+    },
+    {
+      "name": "Wichita State University jobs",
+      "url": "https://careers.pageuppeople.com/1147/cw/en-us/rss",
+      "employer": "Wichita State University",
+      "location": "Wichita, KS"
+    },
+    {
+      "name": "University of North Texas jobs",
+      "url": "https://careers.pageuppeople.com/1151/cw/en-us/rss",
+      "employer": "University of North Texas",
+      "location": "Denton, TX"
+    },
+    {
+      "name": "Regent University jobs",
+      "url": "https://careers.pageuppeople.com/1152/cw/en-us/rss",
+      "employer": "Regent University",
+      "location": "Virginia Beach, VA"
+    },
+    {
+      "name": "Radford University jobs",
+      "url": "https://careers.pageuppeople.com/1177/cw/en-us/rss",
+      "employer": "Radford University",
+      "location": "Radford, VA"
+    },
+    {
+      "name": "Colorado College jobs",
+      "url": "https://careers.pageuppeople.com/1179/cw/en-us/rss",
+      "employer": "Colorado College",
+      "location": "Colorado Springs, CO"
+    },
+    {
+      "name": "Virginia Commonwealth University jobs",
+      "url": "https://careers.pageuppeople.com/1212/cw/en-us/rss",
+      "employer": "Virginia Commonwealth University",
+      "location": "Richmond, VA"
+    },
+    {
+      "name": "Gonzaga University jobs",
+      "url": "https://careers.pageuppeople.com/1213/cw/en-us/rss",
+      "employer": "Gonzaga University",
+      "location": "Spokane, WA"
+    },
+    {
+      "name": "Oklahoma State University jobs",
+      "url": "https://careers.pageuppeople.com/1216/cw/en-us/rss",
+      "employer": "Oklahoma State University",
+      "location": "Stillwater, OK"
+    },
+    {
+      "name": "University of Northwestern–St. Paul jobs",
+      "url": "https://careers.pageuppeople.com/1217/cw/en-us/rss",
+      "employer": "University of Northwestern–St. Paul",
+      "location": "St. Paul, MN"
+    },
+    {
+      "name": "University of Oklahoma jobs",
+      "url": "https://careers.pageuppeople.com/1219/cw/en-us/rss",
+      "employer": "University of Oklahoma",
+      "location": "Norman, OK"
+    },
+    {
+      "name": "University of Massachusetts Amherst jobs",
+      "url": "https://careers.pageuppeople.com/1232/cw/en-us/rss",
+      "employer": "University of Massachusetts Amherst",
+      "location": "Amherst, MA"
+    },
+    {
+      "name": "Horry-Georgetown Technical College jobs",
+      "url": "https://careers.pageuppeople.com/824/cw/en-us/rss",
+      "employer": "Horry-Georgetown Technical College",
+      "location": "Conway, SC"
+    },
+    {
+      "name": "Elgin Community College jobs",
+      "url": "https://careers.pageuppeople.com/878/cw/en-us/rss",
+      "employer": "Elgin Community College",
+      "location": "Elgin, IL"
+    },
+    {
+      "name": "Ozarks Technical Community College jobs",
+      "url": "https://careers.pageuppeople.com/880/cw/en-us/rss",
+      "employer": "Ozarks Technical Community College",
+      "location": "Springfield, MO"
+    },
+    {
+      "name": "Tarrant County College jobs",
+      "url": "https://careers.pageuppeople.com/994/cw/en-us/rss",
+      "employer": "Tarrant County College",
+      "location": "Fort Worth, TX"
+    },
+    {
+      "name": "Johnson County Community College jobs",
+      "url": "https://careers.pageuppeople.com/1003/cw/en-us/rss",
+      "employer": "Johnson County Community College",
+      "location": "Overland Park, KS"
+    },
+    {
+      "name": "College of Western Idaho jobs",
+      "url": "https://careers.pageuppeople.com/1005/cw/en-us/rss",
+      "employer": "College of Western Idaho",
+      "location": "Nampa, ID"
+    },
+    {
+      "name": "North Idaho College jobs",
+      "url": "https://careers.pageuppeople.com/1027/cw/en-us/rss",
+      "employer": "North Idaho College",
+      "location": "Coeur d'Alene, ID"
+    },
+    {
+      "name": "Lansing Community College jobs",
+      "url": "https://careers.pageuppeople.com/1046/cw/en-us/rss",
+      "employer": "Lansing Community College",
+      "location": "Lansing, MI"
+    },
+    {
+      "name": "Louisiana Community and Technical College System jobs",
+      "url": "https://careers.pageuppeople.com/1049/cw/en-us/rss",
+      "employer": "Louisiana Community and Technical College System",
+      "location": "Louisiana"
+    },
+    {
+      "name": "Kentucky Community and Technical College System jobs",
+      "url": "https://careers.pageuppeople.com/1124/cw/en-us/rss",
+      "employer": "Kentucky Community and Technical College System",
+      "location": "Kentucky"
+    },
+    {
+      "name": "Tennessee community colleges (Tennessee Board of Regents) jobs",
+      "url": "https://careers.pageuppeople.com/1126/cw/en-us/rss",
+      "employer": "Tennessee community colleges (Tennessee Board of Regents)",
+      "location": "Tennessee"
+    },
+    {
+      "name": "Anne Arundel Community College jobs",
+      "url": "https://careers.pageuppeople.com/1129/cw/en-us/rss",
+      "employer": "Anne Arundel Community College",
+      "location": "Arnold, MD"
+    },
+    {
+      "name": "Community Colleges of Spokane jobs",
+      "url": "https://careers.pageuppeople.com/1175/cw/en-us/rss",
+      "employer": "Community Colleges of Spokane",
+      "location": "Spokane, WA"
+    },
+    {
+      "name": "Colorado Community College System jobs",
+      "url": "https://careers.pageuppeople.com/1234/cw/en-us/rss",
+      "employer": "Colorado Community College System",
+      "location": "Colorado"
     }
   ]
 }
