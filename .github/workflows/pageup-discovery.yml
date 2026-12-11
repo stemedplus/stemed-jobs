@@ -5,15 +5,11 @@ on:
 permissions:
   contents: read
 jobs:
-  discover:
+  identify:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy:
-      max-parallel: 2
-      matrix:
-        range: ["1 700", "701 1500"]
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: python tools/discover_pageup.py ${{ matrix.range }}
+      - run: python tools/identify_pageup.py
