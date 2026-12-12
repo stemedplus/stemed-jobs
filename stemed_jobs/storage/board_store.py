@@ -58,6 +58,8 @@ def board_entry(job: Job) -> Optional[dict]:
         "src": job.source,
         "sum": _short(job.summary),
         "cur": job.curated,
+        # What the work includes (research, curriculum, outreach), for the "Role includes" filter
+        "fn": [f for f in ("research", "curriculum", "outreach") if f in job.functions],
         **({"full": job.description} if len(" ".join(job.description.split())) > SUMMARY_CHARS else {}),
     }
 
