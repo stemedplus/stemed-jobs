@@ -131,7 +131,8 @@
     <div class="search"><label for="q">Search</label><input id="q" type="search" placeholder="Title, institution, place, or topic" autocomplete="off"></div>
     <div><label for="aud">Who it's for</label><select id="aud"><option value="">Everyone</option></select></div>
     <div><label for="fn">Role includes</label><select id="fn">
-      <option value="">Any role</option><option value="any">Research, curriculum, or outreach</option>
+      <option value="">Any role</option><option value="teaching">Primarily teaching</option>
+      <option value="any">Research, curriculum, or outreach</option>
       <option value="research">Research</option><option value="curriculum">Curriculum development</option>
       <option value="outreach">Outreach and engagement</option>
     </select></div>
@@ -218,8 +219,9 @@
     if (q && (i.t + ' ' + i.org + ' ' + i.loc + ' ' + i.sum + ' ' + (i.full || '')).toLowerCase().indexOf(q) === -1) return false;
     if (a && i.aud.indexOf(a) === -1) return false;
     if (d && i.disc.indexOf(d) === -1) return false;
+    if (f === 'teaching' && i.aud.indexOf('teaching') === -1) return false;  // the teaching-focused audience
     if (f === 'any' && !fn.length) return false;
-    if (f && f !== 'any' && fn.indexOf(f) === -1) return false;
+    if (f && f !== 'any' && f !== 'teaching' && fn.indexOf(f) === -1) return false;
     if (p && !(i.pub && days(i.pub) >= -p)) return false;
     if (du === 'dated' && !i.dl) return false;
     if (du && du !== 'dated' && !(i.dl && days(i.dl) >= 0 && days(i.dl) <= +du)) return false;

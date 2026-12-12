@@ -48,3 +48,9 @@ def test_page_has_the_filter_and_no_teaching_button():
     assert 'id="fn"' in html and "'fn'" in html
     assert re.search(r'data-set=\'\{"aud":"teaching"\}\'', html) is None
     assert json.dumps("teaching") and ">Teaching-focused</button>" not in html
+
+
+def test_primarily_teaching_choice_uses_the_teaching_focused_audience():
+    html = BOARD.read_text(encoding="utf-8")
+    assert '<option value="teaching">Primarily teaching</option>' in html
+    assert "i.aud.indexOf('teaching')" in html
