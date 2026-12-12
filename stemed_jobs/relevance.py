@@ -142,6 +142,21 @@ def requires_education_doctorate(job: Job) -> bool:
     return False
 
 
+# In academic medicine "Clinical Instructor" is a rank for practicing clinicians (physicians,
+# nurse practitioners, residents, fellows), not a teaching job. Nursing and health-professions
+# teaching titles ("Clinical Nursing Instructor", "Medical Education") stay.
+_CLINICAL_PRACTICE: Pattern[str] = re.compile(
+    r"\b(?:physicians?|providers?|residents?|resident physician|fellows?|hospitalists?|nurse practitioners?"
+    r"|OB\s?/?\s?GYN|emergency medicine|geriatrics|pediatricians?|psychiatrists?|surgeons?|anesthesiologists?)\b",
+    re.IGNORECASE,
+)
+_TEACHING_FIELD: Pattern[str] = re.compile(r"\bnursing\b|\beducation\b|\beducators?\b", re.IGNORECASE)
+
+
+def _is_clinical_practice(title: str) -> bool:
+    return bool(_CLINICAL_PRACTICE.search(title)) and not _TEACHING_FIELD.search(title)
+
+
 def is_stem_education_relevant(job: Job, discipline: str) -> bool:
     """Include education-research title signals or explicitly requested faculty teaching roles."""
     if job.curated:
@@ -160,7 +175,7 @@ def is_stem_education_relevant(job: Job, discipline: str) -> bool:
     if "staff" in job.categories:
         # Instructional and educational design roles are education work by nature.
         return discipline in job.disciplines
-    if "faculty" in job.categories and _FACULTY_INCLUDE.search(title):
+    if "faculty" in job.categories and _FACULTY_INCLUDE.search(title) and not _is_clinical_practice(title):
         return discipline in job.disciplines
 
     if discipline in _FIELD_RULES and discipline in job.disciplines:
