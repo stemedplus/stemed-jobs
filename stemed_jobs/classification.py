@@ -57,6 +57,18 @@ _FACULTY_RANK = re.compile(r"\bprofessors?(?:ships?)?\b|\blecturer\b|\binstructo
 _FUNCTION_RULES = (
     ("research", re.compile(r"\bresearch\b|\bscholarship\b|\binvestigat(?:e|ion|ing)\b", re.IGNORECASE)),
     ("teaching", re.compile(r"\bteach(?:er|ers|ing)?\b|\binstruction(?:al)?\b|\beducator\b", re.IGNORECASE)),
+    # Developing curriculum, courses, or learning materials
+    ("curriculum", re.compile(
+        r"\bcurricul(?:um|a|ar)\s+(?:development|developers?|design(?:ers?)?|writ(?:ers?|ing)|specialists?|materials?)\b"
+        r"|\b(?:develop|design|writ)(?:s|ing|e)?\s+(?:new\s+|the\s+)?curricul(?:um|a)\b"
+        r"|\binstructional\s+design(?:ers?)?\b|\bcourse\s+(?:development|design(?:ers?)?)\b"
+        r"|\blearning\s+(?:materials?|experience)\s+(?:development|design(?:ers?)?)\b", re.IGNORECASE)),
+    # Outreach, extension, and public or community engagement
+    ("outreach", re.compile(
+        r"\boutreach\b|\bcooperative\s+extension\b|\bextension\s+(?:educators?|specialists?|agents?|programs?|services?|faculty)\b"
+        r"|\b(?:community|public)\s+engagement\b|\binformal\s+(?:science\s+|stem\s+)?(?:education|learning|educators?)\b"
+        r"|\bmuseum\s+educat(?:ion|ors?)\b|\bbroader\s+impacts?\b|\bk-?12\s+(?:outreach|partnerships?|programs?)\b"
+        r"|\bscience\s+communication\b", re.IGNORECASE)),
 )
 
 
