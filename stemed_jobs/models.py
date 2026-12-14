@@ -23,6 +23,12 @@ class Feed:
     # don't name the employer or place: used when an item gives none.
     employer: str = ""
     location: str = ""
+    # How the source is read: "rss" (the default) or "mcjobboard" (a MemberClicks
+    # job board's public /jobs page, read with the board owner's permission).
+    format: str = "rss"
+    # When the same job is listed by several sources, a preferred source's
+    # posting is the one shown (SABER asked for this), whatever the feed order.
+    preferred: bool = False
 
 
 @dataclass(frozen=True)

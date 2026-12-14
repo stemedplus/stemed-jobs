@@ -2,7 +2,9 @@
 
 The STEMEd+ Commons job board, at https://stemedplus.github.io/stemed-jobs/. A small, source-first job aggregator:
 it imports public RSS feeds and positions posted directly to STEMEd+, screens and sorts them by audience and
-discipline, and publishes a searchable page, a JSON file, and RSS feeds. It does not scrape websites.
+discipline, and publishes a searchable page, a JSON file, and RSS feeds. It does not scrape websites. The one
+source without a feed, SABER's job board, is read with SABER's explicit permission (see
+[SABER job board](#saber-job-board)).
 
 ## Project layout
 
@@ -283,6 +285,35 @@ Run the tests with:
 ```sh
 python -m unittest discover -s tests
 ```
+
+## SABER job board
+
+**SABER (the Society for the Advancement of Biology Education Research) gave
+STEMEd+ explicit permission to read its job board,
+https://saberbio.mcjobboard.net/jobs, for this job board.** SABER asked that
+people using STEMEd+ be sent to SABER's posting when the same job is also
+listed elsewhere, for example on Chronicle Careers.
+
+The board runs on MemberClicks, which has no RSS feed, so the feed entry has
+`"format": "mcjobboard"`. The importer (`stemed_jobs/importers/mcjobboard.py`)
+reads only the public listing page, `/jobs`, once per run: the page carries the
+open jobs as JSON in its `serverApp-state` element. It does not call the
+board's data addresses under `/job-board-ui/api/` or `/job-board/v1/`, which the
+board's robots.txt asks tools not to use, and it does not open each job's page.
+Each job links to its SABER page (`/jobs/<id>`).
+
+The entry also has:
+
+* `"preferred": true`: when a job is listed by SABER and by another source,
+  the SABER posting is the one shown, whatever the feed order. Besides the usual
+  duplicate rules (same URL, or same title and employer), a listing elsewhere
+  with the same employer whose title starts with SABER's title (or the
+  reverse), such as "Assistant Professor of Biology (Tenure-track)", is
+  treated as the same job.
+* `"curated": true`: SABER chose to list these jobs, so the keyword relevance
+  screening is skipped; every SABER job is under Bioscience.
+
+If SABER withdraws its permission, delete the entry from `config/feeds.json`.
 
 ## GitHub Actions
 
