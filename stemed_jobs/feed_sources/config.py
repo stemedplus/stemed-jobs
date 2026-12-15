@@ -5,6 +5,8 @@ from typing import List
 from stemed_jobs.disciplines import DISCIPLINES
 from stemed_jobs.models import Feed
 
+FORMATS = ("rss", "mcjobboard")
+
 
 def load_feeds(path: Path) -> List[Feed]:
     try:
@@ -39,6 +41,11 @@ def load_feeds(path: Path) -> List[Feed]:
         employer, location = item.get("employer", ""), item.get("location", "")
         if not isinstance(employer, str) or not isinstance(location, str):
             raise ValueError("Feed '{}' employer and location must be text.".format(name))
+        source_format, preferred = item.get("format", "rss"), item.get("preferred", False)
+        if source_format not in FORMATS:
+            raise ValueError("Feed '{}' format must be one of: {}.".format(name, ", ".join(FORMATS)))
+        if not isinstance(preferred, bool):
+            raise ValueError("Feed '{}' preferred must be true or false.".format(name))
         feeds.append(
             Feed(
                 name=name.strip(),
@@ -48,6 +55,8 @@ def load_feeds(path: Path) -> List[Feed]:
                 curated=curated,
                 employer=employer.strip(),
                 location=location.strip(),
+                format=source_format,
+                preferred=preferred,
             )
         )
 

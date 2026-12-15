@@ -274,6 +274,10 @@ def fetch_feed(feed: Feed, timeout: int = 20) -> List[Job]:
         content = response.read()
         if response.headers.get("Content-Encoding", "").lower() == "gzip":
             content = gzip.decompress(content)
+        if feed.format == "mcjobboard":
+            from stemed_jobs.importers.mcjobboard import parse_board
+
+            return parse_board(content, feed)
         return parse_feed(content, feed)
 
 
@@ -292,4 +296,5 @@ def fetch_all(feeds: List[Feed]) -> List[FeedResult]:
 def ingest_feeds(feeds: List[Feed]) -> Tuple[List[Job], List[str]]:
     results = fetch_all(feeds)
     jobs = [job for result in results for job in result.jobs]
-    return dedupe_jobs(jobs), [result.error for result in results if result.error]
+    preferred = {feed.name for feed in feeds if feed.preferred}
+    return dedupe_jobs(jobs, preferred), [result.error for result in results if result.error]

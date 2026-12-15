@@ -1,6 +1,17 @@
 {
   "feeds": [
     {
+      "name": "SABER Job Board",
+      "url": "https://saberbio.mcjobboard.net/jobs",
+      "format": "mcjobboard",
+      "preferred": true,
+      "curated": true,
+      "disciplines": [
+        "Bioscience"
+      ],
+      "note": "SABER (Society for the Advancement of Biology Education Research) gave STEMEd+ explicit permission to read its job board, and asked that duplicate postings send people to SABER. Only the public /jobs page is read, once per run."
+    },
+    {
       "name": "PER Jobs",
       "url": "https://perjobs.blogspot.com/feeds/posts/default?alt=rss&max-results=100",
       "disciplines": [

@@ -127,7 +127,8 @@ def main() -> int:
 
         now = datetime.now(timezone.utc)
         since = parse_day(args.since) if args.since else academic_year_start(now.date())
-        all_jobs = dedupe_jobs([job for result in carried.results for job in result.jobs])
+        preferred = {feed.name for feed in feeds if feed.preferred}
+        all_jobs = dedupe_jobs([job for result in carried.results for job in result.jobs], preferred)
         jobs = filter_current(all_jobs, now.date(), since, args.deadline_grace_days, args.review_months)
         with_deadline = sum(1 for job in jobs if job.deadline)
         notes.append(
