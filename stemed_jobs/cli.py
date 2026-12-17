@@ -19,6 +19,7 @@ from stemed_jobs.feed_sources.boards import load_job_boards
 from stemed_jobs.importers.rss import fetch_all
 from stemed_jobs.storage.board_store import write_board
 from stemed_jobs.storage.html_store import write_audience_html, write_index_html
+from stemed_jobs.arrangements import annotate, country_of_feed
 from stemed_jobs.storage.ics_store import write_deadlines_ics
 from stemed_jobs.storage import job_pages
 from stemed_jobs.storage.json_store import write_jobs
@@ -129,6 +130,8 @@ def main() -> int:
         since = parse_day(args.since) if args.since else academic_year_start(now.date())
         preferred = {feed.name for feed in feeds if feed.preferred}
         all_jobs = dedupe_jobs([job for result in carried.results for job in result.jobs], preferred)
+        # Country, in person/hybrid/remote, and international applicants: from the form, the ad, or the feed's country
+        all_jobs = annotate(all_jobs, {feed.name: country_of_feed(feed.url, feed.location) for feed in feeds})
         jobs = filter_current(all_jobs, now.date(), since, args.deadline_grace_days, args.review_months)
         with_deadline = sum(1 for job in jobs if job.deadline)
         notes.append(

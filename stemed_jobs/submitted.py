@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from stemed_jobs.classification import classify_job, with_teaching
+from stemed_jobs.arrangements import countries, country_code
 from stemed_jobs.deadlines import extract_deadline, extract_review_start
 from stemed_jobs.disciplines import DISCIPLINES, classify_disciplines
 from stemed_jobs.models import Feed, FeedResult, Job
@@ -41,6 +42,9 @@ LABELS: Dict[str, str] = {
     "title": "Position title",
     "institution": "Institution or organization",
     "location": "Location",
+    "country": "Country",
+    "work_mode": "In person, hybrid, or remote?",
+    "international": "Open to international applicants?",
     "audiences": "Who is this position for?",
     "disciplines": "Disciplines",
     "url": "Link to the official posting",
@@ -50,6 +54,10 @@ LABELS: Dict[str, str] = {
     "contact": "Your name and email (for the reviewer only)",
 }
 REQUIRED = ("title", "institution", "location", "audiences", "url", "description")
+# Answers on the form -> what is kept (stemed_jobs/arrangements.py)
+WORK_MODE_CHOICES = {"In person": "in_person", "Hybrid": "hybrid", "Remote": "remote"}
+INTERNATIONAL_CHOICES = {"Yes": "yes", "No": "no", "Not sure": ""}
+MANY_COUNTRIES = "More than one country, or anywhere"
 AUDIENCES = {"Graduate Student": "graduates", "Postdoc": "postdocs", "Faculty": "faculty",
              "Professional Staff": "staff"}
 DESCRIPTION_MAX = 2000
@@ -67,7 +75,9 @@ _KEYS = {_norm(v): k for k, v in LABELS.items()}
 _KEYS.update({"title": "title", "job title": "title", "institution": "institution", "organization": "institution",
               "audience": "audiences", "position type": "audiences", "discipline": "disciplines",
               "link": "url", "official posting": "url", "deadline": "deadline", "review begins": "review",
-              "your name and email": "contact", "for the reviewer": "contact"})
+              "your name and email": "contact", "for the reviewer": "contact",
+              "work arrangement": "work_mode", "in person, hybrid, or remote": "work_mode",
+              "international applicants": "international", "open to international applicants": "international"})
 
 
 def sections(text: str) -> Dict[str, str]:
@@ -122,6 +132,9 @@ def from_email(text: str, today: dt.date) -> Tuple[dict, List[str]]:
         "title": get("title"),
         "institution": get("institution"),
         "location": get("location"),
+        "country": "" if get("country") == MANY_COUNTRIES else country_code(get("country")),
+        "work_mode": WORK_MODE_CHOICES.get(get("work_mode").capitalize() if get("work_mode") else "", ""),
+        "international": INTERNATIONAL_CHOICES.get(get("international").capitalize() if get("international") else "", ""),
         "audiences": _chosen(s.get("audiences", ""), list(AUDIENCES)),
         "disciplines": _chosen(s.get("disciplines", ""), list(DISCIPLINES)),
         "url": get("url"),
@@ -131,6 +144,8 @@ def from_email(text: str, today: dt.date) -> Tuple[dict, List[str]]:
         "approved": today.isoformat(),
     }
     problems = [f"Missing: {LABELS[k]}" for k in REQUIRED if not position[k]]
+    if get("country") and get("country") != MANY_COUNTRIES and not position["country"]:
+        problems.append(f"The country \"{get('country')}\" isn't one we know: choose it from the form's list")
     if position["url"] and not re.match(r"^https?://\S+$", position["url"]):
         problems.append("The link to the official posting must be a web address starting with http:// or https://")
     if len(position["description"]) > DESCRIPTION_MAX:
@@ -173,7 +188,8 @@ def to_job(p: dict) -> Job:
                url=p["url"], published=published, summary=summary, source=FEED.name, source_url=FEED.url,
                categories=with_teaching(audiences or categories, p["title"], p["institution"]), functions=functions, disciplines=disciplines,
                deadline=deadline.isoformat() if deadline else "", review_date=review.isoformat() if review else "",
-               curated=True, description=unwrap_links(p["description"]).strip())
+               curated=True, description=unwrap_links(p["description"]).strip(),
+               country=p.get("country", ""), work_mode=p.get("work_mode", ""), international=p.get("international", ""))
 
 
 def load(folder: Path = FOLDER) -> FeedResult:
@@ -225,6 +241,11 @@ def spec() -> str:
         ("title", "single line of text", True, "", None),
         ("institution", "single line of text", True, "Its full name, not an abbreviation.", None),
         ("location", "single line of text", True, "City and state or country, or Remote.", None),
+        ("country", "choose one", False, "Where the position is housed. From the ISO 3166 list of countries.",
+         [MANY_COUNTRIES] + [name for _, name in countries()]),
+        ("work_mode", "choose one", False, "", list(WORK_MODE_CHOICES)),
+        ("international", "choose one", False, "Yes if someone who needs a visa or work permit can be hired.",
+         list(INTERNATIONAL_CHOICES)),
         ("audiences", "checkboxes (at least one)", True, "", list(AUDIENCES)),
         ("disciplines", "checkboxes (choose any)", False, "Leave blank if none fit; we will sort it by its text.",
          list(DISCIPLINES)),
@@ -308,6 +329,10 @@ def public_template() -> str:
     field("input", "title", True)
     field("input", "institution", True, "Its full name, not an abbreviation.")
     field("input", "location", True, "City and state or country, or Remote.")
+    field("dropdown", "country", True, "Where the position is housed.", [MANY_COUNTRIES] + [name for _, name in countries()])
+    field("dropdown", "work_mode", True, "", list(WORK_MODE_CHOICES))
+    field("dropdown", "international", True, "Yes if the employer can hire someone who needs a visa or work permit.",
+          list(INTERNATIONAL_CHOICES))
     field("dropdown", "audiences", True, "Choose all that apply.", list(AUDIENCES), multiple=True)
     field("dropdown", "disciplines", False, "Choose any. Leave blank if none fit; we will sort it by its text.",
           list(DISCIPLINES), multiple=True)

@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable, List, Optional, Sequence
 
+from stemed_jobs.arrangements import INTERNATIONAL, WORK_MODES, country_name
 from stemed_jobs.disciplines import DISCIPLINES, NAMED_ONLY
 from stemed_jobs.models import Job, JobBoard
 from stemed_jobs.relevance import is_stem_education_relevant
@@ -60,6 +61,10 @@ def board_entry(job: Job) -> Optional[dict]:
         "cur": job.curated,
         # What the work includes (research, curriculum, outreach), for the "Role includes" filter
         "fn": [f for f in ("research", "curriculum", "outreach") if f in job.functions],
+        # Where and how (stemed_jobs/arrangements.py): ISO country code, in_person/hybrid/remote, yes/no; "" = not stated
+        "cty": job.country,
+        "wm": job.work_mode,
+        "intl": job.international,
         **({"full": job.description} if len(" ".join(job.description.split())) > SUMMARY_CHARS else {}),
     }
 
@@ -79,6 +84,11 @@ def build_board(jobs: Iterable[Job], boards: Sequence[JobBoard], now: Optional[d
         "feeds": {a: {d: feed_relative_path(a, d) for d in DISCIPLINES} for a in AUDIENCES},
         "boards": [{"name": b.name, "url": b.url, "disciplines": list(b.disciplines)} for b in boards],
         "items": items,
+        # The countries the listed jobs are in (ISO 3166-1 code -> name), for the Country filter
+        "countries": {code: country_name(code) for code in sorted({i["cty"] for i in items if i["cty"]},
+                                                                  key=country_name)},
+        "work_modes": WORK_MODES,
+        "international": INTERNATIONAL,
     }
 
 
