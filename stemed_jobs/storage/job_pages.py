@@ -14,6 +14,7 @@ from datetime import date
 from pathlib import Path
 from typing import Iterable, List
 
+from stemed_jobs.arrangements import WORK_MODES, country_name
 from stemed_jobs.models import Job
 from stemed_jobs.storage.board_store import board_entry
 from stemed_jobs.storage.rss_store import audience_label
@@ -71,8 +72,13 @@ def posting_data(job: Job, entry: dict, url: str) -> dict:
     }
     if entry["org"]:
         data["hiringOrganization"] = {"@type": "Organization", "name": entry["org"]}
-    if job.location:
-        data["jobLocation"] = {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": job.location}}
+    if job.location or job.country:
+        address = {"@type": "PostalAddress", "addressLocality": job.location, "addressCountry": job.country}
+        data["jobLocation"] = {"@type": "Place", "address": {k: v for k, v in address.items() if v}}
+    if job.work_mode == "remote":
+        data["jobLocationType"] = "TELECOMMUTE"   # Google's term for a fully remote job
+        if job.country and job.international == "no":   # only when the ad says applicants must be able to work there
+            data["applicantLocationRequirements"] = {"@type": "Country", "name": country_name(job.country)}
     if iso(job.deadline):
         data["validThrough"] = iso(job.deadline) + "T23:59:59"
     return {k: v for k, v in data.items() if v != ""}
@@ -89,7 +95,9 @@ def render_job(job: Job, entry: dict, band: str, foot: str) -> str:
     e = html.escape
     url = f"{SITE_URL}jobs/{page_name(job.id)}"
     desc = describe(entry)
-    rows = [("Employer", entry["org"]), ("Location", entry["loc"]), ("Posted", iso(entry["pub"])),
+    rows = [("Employer", entry["org"]), ("Location", entry["loc"]), ("Country", country_name(job.country)),
+            ("Work", WORK_MODES.get(job.work_mode, "")), ("International applicants", {"yes": "Can apply", "no": "Work "
+             "authorization required"}.get(job.international, "")), ("Posted", iso(entry["pub"])),
             ("Apply by", entry["dl"]), ("For", ", ".join(audience_label(a) for a in entry["aud"])), ("Fields", ", ".join(entry["disc"]))]
     details = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in rows if v)
     body = "".join(f"<p>{e(p.strip())}</p>" for p in job.description.split("\n\n") if p.strip())

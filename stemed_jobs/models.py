@@ -61,6 +61,12 @@ class Job:
     # The full description, paragraphs kept, for a position posted to STEMEd+ (the
     # page can show all of it); "" for jobs read from other boards' feeds.
     description: str = ""
+    # Where the position is and how it is worked (stemed_jobs/arrangements.py): an ISO 3166-1 country code;
+    # "in_person", "hybrid" or "remote"; and "yes"/"no" for whether international applicants can apply.
+    # "" when the posting doesn't say.
+    country: str = ""
+    work_mode: str = ""
+    international: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
