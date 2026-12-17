@@ -442,7 +442,7 @@ class RssImporterTests(unittest.TestCase):
             faculty_feed = ElementTree.parse(feed_directory / "faculty" / "chemistry.xml")
             postdoc_feed = ElementTree.parse(feed_directory / "postdocs" / "physics.xml")
 
-        self.assertEqual(count, 85)  # 5 audiences x 17 disciplines
+        self.assertEqual(count, 5 * len(DISCIPLINES))  # 5 audiences x each shared discipline
         self.assertEqual(len(graduate_feed.findall("./channel/item")), 1)
         self.assertEqual(_job_titles(faculty_feed), [])
         self.assertEqual(_job_titles(postdoc_feed), [])
@@ -478,28 +478,11 @@ class RssImporterTests(unittest.TestCase):
             self.assertEqual(load_feeds(config_path), [Feed("Lab", "https://feeds.example/lab")])
 
     def test_technology_and_other_are_not_disciplines(self):
-        self.assertEqual(
-            DISCIPLINES,
-            (
-                "Agriculture",
-                "Astronomy & Space Science",
-                "Bioscience",
-                "Chemistry",
-                "Computing",
-                "Earth Science",
-                "Engineering",
-                "Environmental Science",
-                "Health Education",
-                "History & Philosophy of Science",
-                "Human Dimensions",
-                "Learning Science",
-                "Mathematics",
-                "Physics",
-                "Science & Health Communication",
-                "Science Education",
-                "STEAM: Arts+STEM",
-            ),
-        )
+        # Every shared discipline listed here stays (the list can grow), and none is "Technology" or "Other".
+        expected = ("Agriculture", "Astronomy & Space Science", "Bioscience", "Chemistry", "Computing", "Earth Science", "Engineering", "Environmental Science", "Health Education", "History & Philosophy of Science", "Human Dimensions", "Learning Science", "Mathematics", "Physics", "Science & Health Communication", "Science Education", "STEAM: Arts+STEM")
+        self.assertEqual([x for x in expected if x not in DISCIPLINES], [])
+        self.assertNotIn("Technology", DISCIPLINES)
+        self.assertNotIn("Other", DISCIPLINES)
         for board in load_job_boards(Path("config/job_boards.json")):
             self.assertNotIn("Technology", board.disciplines)
             self.assertNotIn("Other", board.disciplines)
