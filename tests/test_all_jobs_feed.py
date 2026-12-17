@@ -1,6 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
+
+from stemed_jobs.disciplines import DISCIPLINES
 from xml.etree import ElementTree
 
 from stemed_jobs.models import Job
@@ -33,7 +35,7 @@ class AllJobsFeed(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             count = write_rss_feeds([job("b", "Physics teaching faculty", ["faculty"], ["Physics"])], Path(d))
             self.assertTrue((Path(d) / ALL_FEED).exists())
-        self.assertEqual(count, 85)
+        self.assertEqual(count, 5 * len(DISCIPLINES))   # five feeds for each shared discipline
 
 
 if __name__ == "__main__":
