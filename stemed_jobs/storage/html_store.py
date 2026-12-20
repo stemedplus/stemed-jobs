@@ -30,7 +30,7 @@ def _external_link(url: str, text: str) -> str:
         escape(url, quote=True), escape(text))
 
 
-LIBRARY_URL = "https://works.hcommons.org/collections/stemedplus/"
+LIBRARY_URL = "https://stemedplus.github.io/stemed-library/"
 STEMEDPLUS_HOME_URL = "https://stemedplus.org/"
 JOIN_URL = "https://stemedplus.org/join-stemed/"
 
@@ -45,7 +45,7 @@ def _join_box(where: str) -> str:
         "<p>{} · {}</p></div>"
     ).format(
         where,
-        _external_link(LIBRARY_URL, "STEMEd+ Library"),
+        '<a href="{}">STEMEd+ Library</a>'.format(LIBRARY_URL),
         _external_link(STEMEDPLUS_HOME_URL, "Visit STEMEd+ Commons"),
         _external_link(JOIN_URL, "Join STEMEd+"),
     )
