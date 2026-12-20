@@ -30,7 +30,7 @@ def _external_link(url: str, text: str) -> str:
         escape(url, quote=True), escape(text))
 
 
-LIBRARY_URL = "https://stemedplus.github.io/stemed-library/"
+LIBRARY_URL = "https://stemedplus.org/library/"
 STEMEDPLUS_HOME_URL = "https://stemedplus.org/"
 JOIN_URL = "https://stemedplus.org/join-stemed/"
 
