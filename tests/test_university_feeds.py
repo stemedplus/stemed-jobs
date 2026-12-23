@@ -1,4 +1,5 @@
 import json
+from urllib.parse import urlparse
 import tempfile
 import unittest
 from pathlib import Path
@@ -103,7 +104,9 @@ class UniversityFeedTest(unittest.TestCase):
 
     def test_every_university_feed_names_its_employer(self):
         feeds = load_feeds(Path(__file__).resolve().parent.parent / "config" / "feeds.json")
-        own = [f for f in feeds if "pageuppeople.com" in f.url or "jobs.uiowa.edu" in f.url]
+        def host(url):  # exact host names, not "contains" (CodeQL: incomplete URL substring sanitization)
+            return (urlparse(url).hostname or "").lower()
+        own = [f for f in feeds if host(f.url).endswith(".pageuppeople.com") or host(f.url) == "jobs.uiowa.edu"]
         self.assertGreaterEqual(len(own), 90)
         for feed in own:
             self.assertTrue(feed.employer, feed.name)
